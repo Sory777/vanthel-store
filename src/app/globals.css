@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-ink-600;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-bone font-body antialiased selection:bg-forest-glow/30 selection:text-bone;
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(31, 61, 43, 0.18), transparent 60%),
+      radial-gradient(80% 60% at 90% 10%, rgba(92, 18, 18, 0.12), transparent 55%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-wide;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3 text-sm font-medium uppercase tracking-[0.18em] transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-forest text-bone hover:bg-forest-light hover:shadow-glow;
+  }
+  .btn-blood {
+    @apply btn bg-blood text-bone hover:bg-blood-light hover:shadow-blood;
+  }
+  .btn-ghost {
+    @apply btn border border-ink-600 bg-transparent text-bone hover:border-forest-glow/60 hover:text-forest-glow;
+  }
+
+  .card-dark {
+    @apply rounded-md border border-ink-600 bg-ink-800/70 backdrop-blur-sm;
+  }
+
+  .label-rune {
+    @apply text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-forest-glow/80;
+  }
+
+  .input-dark {
+    @apply w-full rounded-sm border border-ink-600 bg-ink-900/80 px-4 py-3 text-bone placeholder:text-ash outline-none transition focus:border-forest-glow/60 focus:shadow-glow;
+  }
+
+  .link-nav {
+    @apply relative text-sm uppercase tracking-[0.14em] text-bone-dim transition hover:text-bone;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 18px rgba(63, 174, 107, 0.45);
+  }
+  .text-bloodglow {
+    text-shadow: 0 0 18px rgba(195, 54, 54, 0.5);
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+}
+
+/* Scrollbar oscura */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #0d1011; }
+::-webkit-scrollbar-thumb { background: #1f3d2b; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #2f5a3f; }
